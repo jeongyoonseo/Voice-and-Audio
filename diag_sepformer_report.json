@@ -1,0 +1,57 @@
+[
+  {
+    "idx": 1,
+    "iter": 0,
+    "local_idx": 0,
+    "dur_sec": 10.0,
+    "rms": 2.8949759006510245,
+    "rms_rel_db": 23.985861450326738,
+    "path": "diag_src0.wav",
+    "sim_resemblyzer": 0.5302163625514995,
+    "sim_ecapa": 0.6280454247131685
+  },
+  {
+    "idx": 2,
+    "iter": 0,
+    "local_idx": 1,
+    "dur_sec": 10.0,
+    "rms": 3.79006028175454,
+    "rms_rel_db": 26.32588474628424,
+    "path": "diag_src1.wav",
+    "sim_resemblyzer": 0.5921205575930603,
+    "sim_ecapa": 0.1530478517984666
+  },
+  {
+    "idx": 3,
+    "iter": 0,
+    "local_idx": 2,
+    "dur_sec": 10.0,
+    "rms": 3.045868158341454,
+    "rms_rel_db": 24.4271844106358,
+    "path": "diag_src2.wav",
+    "sim_resemblyzer": 0.5233980676881339,
+    "sim_ecapa": 0.02818214699179687
+  },
+  {
+    "idx": 4,
+    "iter": 0,
+    "local_idx": 3,
+    "dur_sec": 10.0,
+    "rms": 4.877009868622826,
+    "rms_rel_db": 28.51603508254602,
+    "path": "diag_src3.wav",
+    "sim_resemblyzer": 0.6657098861946047,
+    "sim_ecapa": 0.14740752158732132
+  },
+  {
+    "idx": 5,
+    "iter": 1,
+    "local_idx": 0,
+    "dur_sec": 10.0,
+    "rms": 125.43897247314553,
+    "rms_rel_db": 56.72161215189374,
+    "path": "diag_src4.wav",
+    "sim_resemblyzer": 0.44432073055363186,
+    "sim_ecapa": 0.034280585496654845
+  }
+]
