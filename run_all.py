@@ -1,41 +1,38 @@
-import os, subprocess, sys
+# -*- coding: utf-8 -*-
+import os, sys, glob, subprocess
+os.environ["SPEECHBRAIN_LOCAL_CACHE_STRATEGY"] = "copy"
+os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 
-PY = sys.executable  # 현재 인터프리터(venv) 사용
+PY = sys.executable
 
 def run(cmd):
     print("\n$", " ".join(cmd))
     subprocess.check_call(cmd)
 
+def clean_outputs():
+    for pat in ["sep_src*.wav", "tas_src*.wav", "target_emphasized*.wav"]:
+        for f in glob.glob(pat):
+            try: os.remove(f)
+            except: pass
+
 if __name__ == "__main__":
-    # 1) 데이터 생성
-    run([PY, "make_data_from_librispeech.py"])
+    clean_outputs()
+    # ✅ 화자 5명 혼합 생성
+    run([PY, "make_data_from_librispeech_nmix.py", "--num_speakers", "5"])
 
-    # 2) 분리 (SepFormer → Asteroid 순서; 실패해도 다음 진행)
+    # Libri4Mix 기반 멀티스피커 분리 (최대 5명 후보)
     try:
-        run([PY, "2_sepformer_demo.py"])  # sep_src*.wav
+        run([PY, "2_sepformer_iterative.py"])
     except Exception as e:
-        print("[WARN] SepFormer failed:", e)
-        print("      (관리자권한 실행 또는 Windows 개발자 모드 활성화가 필요할 수 있습니다.)")
-    try:
-        run([PY, "3_asteroid_demo.py"])  # tas_src*.wav
-    except Exception as e:
-        print("[WARN] Asteroid failed:", e)
+        print("[WARN] Iterative SepFormer failed:", e)
 
-    # 3) 임베딩 기반 타깃 선택 (ECAPA + VAD + framewise vote)
-    run([PY, "4_choose_target_by_embedding_ecapa_vad.py"])  # target_emphasized.wav
-
-    # 4) 마스크 재합성(지직거림 완화)
+    run([PY, "4_choose_target_by_embedding_ecapa_vad.py"])
     try:
-        run([PY, "5b_mask_refine.py"])  # target_emphasized_maskref.wav
+        run([PY, "5b_mask_refine.py"])
     except Exception as e:
         print("[WARN] Mask refine failed:", e)
-
-    # 5) 후처리(스펙트럼 서브트랙션)
-    run([PY, "5_postproc_spectral_sub.py"])  # target_emphasized_post.wav
+    run([PY, "5_postproc_spectral_sub.py"])
 
     print("\n[OK] Done. Check outputs:")
-    print(" - enroll_target_clean.wav, mixture.wav")
-    print(" - sep_src*.wav (if SepFormer succeeded), tas_src*.wav")
-    print(" - target_emphasized.wav")
-    print(" - target_emphasized_maskref.wav (if refine succeeded)")
-    print(" - target_emphasized_post.wav")
+    print(" - sep_src*.wav (가변 개수; 5명 이상이면 더 많이 생성 가능)")
+    print(" - target_emphasized*.wav")
